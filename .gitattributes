@@ -1,0 +1,5 @@
+# Keep text files as LF on every platform.
+* text=auto eol=lf
+
+# Do not apply text conversion to PNG icons.
+*.png binary

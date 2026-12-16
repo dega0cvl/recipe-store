@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAllowed() {
+      // 初期状態は空。端末未登録画面に表示されるUIDを手動で追加する。
+      // 例: request.auth.uid in ['PCのUID', 'iPhoneのUID'];
+      return request.auth != null && request.auth.uid in [];
+    }
+
+    function hasRecipeShape() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['title', 'ingredients', 'seasonings', 'steps'])
+        && data.keys().hasOnly(['title', 'ingredients', 'seasonings', 'steps'])
+        && data.title is string
+        && data.title.size() > 0
+        && data.ingredients is list
+        && data.seasonings is list
+        && data.steps is list
+        && data.steps.size() > 0;
+    }
+
+    match /recipes/{recipeId} {
+      allow read, delete: if isAllowed();
+      allow create, update: if isAllowed() && hasRecipeShape();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

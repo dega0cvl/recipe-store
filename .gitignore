@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.npm-cache/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+.firebase/
+.DS_Store
+Thumbs.db
+
+# 管理用の認証情報は保存しない
+*service-account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
